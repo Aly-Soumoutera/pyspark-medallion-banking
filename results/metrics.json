@@ -1,0 +1,25 @@
+{
+  "rows_requested": 2000000,
+  "bronze_transactions": 2019804,
+  "silver_transactions": 1974151,
+  "duplicates_removed": 19804,
+  "invalid_rejected": 25849,
+  "gold_daily_kpis_rows": 1460,
+  "gold_category_monthly_rows": 84,
+  "gold_customer_360_rows": 50000,
+  "timings_s": {
+    "landing": 11.25,
+    "bronze": 11.96,
+    "silver": 16.02,
+    "gold": 10.44,
+    "total": 49.67
+  },
+  "benchmark": {
+    "month": "2026-03",
+    "silver_rows": 1974151,
+    "runs": 2,
+    "naive_s": 9.27,
+    "optimized_s": 0.29,
+    "speedup": 32.3
+  }
+}

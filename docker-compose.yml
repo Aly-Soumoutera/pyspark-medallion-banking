@@ -1,0 +1,11 @@
+services:
+  spark:
+    build: .
+    image: pyspark-medallion:local
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      PYTHONPATH: /app/src
+      PYTHONDONTWRITEBYTECODE: "1"
+      SPARK_DRIVER_MEMORY: "2g"

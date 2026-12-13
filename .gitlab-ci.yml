@@ -1,0 +1,35 @@
+stages:
+  - lint
+  - test
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PIP_DEFAULT_TIMEOUT: "300"
+  SPARK_DRIVER_MEMORY: "1g"
+
+cache:
+  key: pip
+  paths:
+    - .cache/pip
+
+lint:
+  stage: lint
+  image: python:3.11-slim-bookworm
+  script:
+    - pip install -q ruff==0.8.4
+    - ruff check src tests
+
+test:
+  stage: test
+  image: python:3.11-slim-bookworm
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends openjdk-17-jre-headless procps > /dev/null
+    - pip install -q -r requirements.txt
+  script:
+    - pytest -q
+    # Test de fumée : pipeline complet sur un petit volume
+    - >
+      PYTHONPATH=src python -m medallion.run_pipeline
+      --rows 20000 --skip-benchmark
+      --data-dir /tmp/data --results-dir /tmp/results

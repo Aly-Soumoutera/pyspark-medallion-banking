@@ -1,0 +1,11 @@
+data/
+spark-warehouse/
+metastore_db/
+derby.log
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.cache/
+.venv/
+.DS_Store
