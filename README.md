@@ -55,8 +55,8 @@ results/            métriques de la dernière exécution
 ```bash
 make build           # première fois : image Java + PySpark (long)
 make test            # tests unitaires
-make run             # pipeline complet sur 2 millions de transactions + benchmark
-make run ROWS=500000 # autre volume
+make run ROWS=1000000 # pipeline validé sur 1 million de transactions + benchmark
+make run ROWS=500000  # autre volume
 ```
 
 ### Sur Databricks (Free Edition)
@@ -72,17 +72,17 @@ make run ROWS=500000 # autre volume
 ## Résultats (exécution locale)
 | Indicateur | Valeur |
 |---|---|
-| Transactions reçues (bronze) | @@BRONZE@@ |
-| Doublons supprimés | @@DUPLICATES@@ |
-| Lignes invalides écartées | @@INVALID@@ |
-| Transactions valides (silver) | @@SILVER@@ |
-| Tables gold | @@GOLD@@ |
-| Durée du pipeline complet | @@DURATION@@ s |
+| Transactions reçues (bronze) | 1 010 042 |
+| Doublons supprimés | 10 042 |
+| Lignes invalides écartées | 12 975 |
+| Transactions valides (silver) | 987 025 |
+| Tables gold | 3 tables |
+| Durée du pipeline complet | 45,79 s |
 
 ### Optimisation Spark
-Requête métier (CA mensuel par catégorie et segment) : **@@NAIVE@@ s → @@OPT@@ s, soit x@@SPEEDUP@@**
+Requête métier (CA mensuel par catégorie et segment) : **8,45 s → 0,31 s, soit x27,2**
 grâce au partition pruning, au broadcast join et au column pruning.
 Détails : [docs/benchmark.md](docs/benchmark.md).
 
 ## Auteur
-Aly Soumoutera, Data Engineer · [LinkedIn](https://www.linkedin.com/in/aly-soumoutera-b11638252)
+Aly Soumoutera, Data Engineer · [GitHub](https://github.com/Aly-Soumoutera) · [LinkedIn](https://www.linkedin.com/in/aly-soumoutera-b11638252)

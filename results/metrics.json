@@ -1,25 +1,25 @@
 {
-  "rows_requested": 2000000,
-  "bronze_transactions": 2019804,
-  "silver_transactions": 1974151,
-  "duplicates_removed": 19804,
-  "invalid_rejected": 25849,
+  "rows_requested": 1000000,
+  "bronze_transactions": 1010042,
+  "silver_transactions": 987025,
+  "duplicates_removed": 10042,
+  "invalid_rejected": 12975,
   "gold_daily_kpis_rows": 1460,
   "gold_category_monthly_rows": 84,
   "gold_customer_360_rows": 50000,
   "timings_s": {
-    "landing": 11.25,
-    "bronze": 11.96,
-    "silver": 16.02,
-    "gold": 10.44,
-    "total": 49.67
+    "landing": 10.79,
+    "bronze": 10.63,
+    "silver": 14.42,
+    "gold": 9.94,
+    "total": 45.79
   },
   "benchmark": {
     "month": "2026-03",
-    "silver_rows": 1974151,
+    "silver_rows": 987025,
     "runs": 2,
-    "naive_s": 9.27,
-    "optimized_s": 0.29,
-    "speedup": 32.3
+    "naive_s": 8.45,
+    "optimized_s": 0.31,
+    "speedup": 27.2
   }
 }
